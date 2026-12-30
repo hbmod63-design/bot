@@ -1,0 +1,24 @@
+name: GhostHitDetector
+version: 1.0.0
+main: me.ghosthit.detector.GhostHitDetector
+api-version: '1.21'
+description: Detects unregistered player attacks (Ghost Hits) and provides a testing bot.
+author: GhostHitDetector
+
+commands:
+  ghosthit:
+    description: Main GhostHitDetector command.
+    usage: /ghosthit [help|on|off|toggle|spawn|remove|count|reset|reload|status]
+    aliases:
+      - gh
+
+permissions:
+  ghosthit.use:
+    description: Allows basic GhostHitDetector commands.
+    default: true
+
+  ghosthit.admin:
+    description: Allows administrative GhostHitDetector commands.
+    default: op
+    children:
+      ghosthit.use: true
