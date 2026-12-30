@@ -8,6 +8,7 @@ import me.ghosthit.detector.detection.GhostHitManager;
 import me.ghosthit.detector.listener.GhostHitListener;
 import me.ghosthit.detector.sound.SoundManager;
 import org.bukkit.Bukkit;
+import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class GhostHitDetector extends JavaPlugin {
@@ -31,9 +32,13 @@ public final class GhostHitDetector extends JavaPlugin {
         ghostHitManager = new GhostHitManager(this, playerDataManager, soundManager, botManager);
 
         GhostHitCommand command = new GhostHitCommand(this);
-        if (getCommand("ghosthit") != null) {
-            getCommand("ghosthit").setExecutor(command);
-            getCommand("ghosthit").setTabCompleter(command);
+
+        PluginCommand addbotCommand = getCommand("addbot");
+        if (addbotCommand != null) {
+            addbotCommand.setExecutor(command);
+            addbotCommand.setTabCompleter(command);
+        } else {
+            getLogger().warning("Command 'addbot' is missing from plugin.yml!");
         }
 
         Bukkit.getPluginManager().registerEvents(new GhostHitListener(this), this);
