@@ -1,0 +1,99 @@
+# GhostHitDetector configuration
+
+detection:
+  # Master switch for ghost hit detection.
+  enabled: true
+
+  # Whether detection is enabled for a player by default.
+  default-enabled: true
+
+  # How many ticks to wait after an attack before deciding it was not registered.
+  # Keep this low (2-3 ticks) to avoid false positives from delayed damage.
+  check-delay-ticks: 2
+
+  # Minimum player attack cooldown (0.0 - 1.0) required for an attack to be considered.
+  # Attacks below this value are normal spam clicks and are ignored.
+  min-attack-cooldown: 0.5
+
+  # Maximum distance at which an attack attempt is considered valid.
+  max-reach: 4.5
+
+  # Ignore attacks on targets that are blocking with a shield.
+  ignore-blocking-targets: true
+
+  # Ignore attacks on targets that currently have damage immunity ticks.
+  ignore-targets-with-no-damage-ticks: true
+
+  # Ignore attacks on invulnerable targets.
+  ignore-invulnerable-targets: true
+
+  # If true, a cancelled EntityDamageByEntityEvent still counts as a registered hit.
+  # This prevents shield blocks and other legitimate cancellations from being counted as ghost hits.
+  count-cancelled-damage-as-registered: true
+
+sound:
+  enabled: true
+
+  # Sound key played only to the attacker.
+  name: "entity.player.attack.nodamage"
+  volume: 1.0
+  pitch: 1.5
+
+bot:
+  name: "&cGhostHit Bot"
+
+  # If true, /ghosthit spawn places the bot at the command sender's location.
+  # If false, the location below is used.
+  spawn-at-player: true
+
+  location:
+    world: "world"
+    x: 0.0
+    y: 64.0
+    z: 0.0
+
+  # Maximum health of the testing bot. Damage is cancelled after the hit is registered.
+  health: 1024.0
+
+  # Whether players can collide with the bot.
+  collidable: false
+
+notifications:
+  # Show the Ghost Hit count in the action bar after a ghost hit.
+  actionbar: true
+
+messages:
+  prefix: "&8[&bGhostHit&8] &r"
+  no-permission: "&cYou do not have permission to use this command."
+  player-only: "&cThis command can only be used by a player."
+  unknown-subcommand: "&cUnknown subcommand. Use /ghosthit help."
+  usage-reset: "&cUsage: /ghosthit reset <player>"
+  player-not-found: "&cPlayer &f%player% &cis not online."
+  detection-enabled: "&aGhost Hit detection enabled."
+  detection-disabled: "&cGhost Hit detection disabled."
+  detection-toggled-on: "&aGhost Hit detection toggled on."
+  detection-toggled-off: "&cGhost Hit detection toggled off."
+  bot-spawned: "&aTesting bot spawned."
+  bot-removed: "&eTesting bot removed."
+  bot-not-found: "&cNo testing bot is currently spawned."
+  bot-spawn-failed: "&cCould not spawn the testing bot."
+  bot-world-not-found: "&cWorld &f%world% &cwas not found."
+  console-spawn-at-player: "&cThe bot is configured to spawn at the player's location. Run this command as a player or set bot.spawn-at-player to false."
+  count-self: "&bYour Ghost Hit count: &f%count%"
+  count-reset: "&aReset Ghost Hit count for &f%player%&a."
+  reloaded: "&aConfiguration reloaded."
+  ghost-hit-actionbar: "&cGhost Hit! &7Total: &f%count%"
+  status: "&8&m----------------------------------------\n&bGhostHitDetector Status\n&7Global detection: &f%global%\n&7Your detection: &f%player%\n&7Bot: &f%bot%\n&7Sound: &f%sound%\n&7Check delay: &f%delay% ticks\n&8&m----------------------------------------"
+  help:
+    - "&8&m----------------------------------------"
+    - "&bGhostHitDetector &7- Help"
+    - "&f/ghosthit on &7- Enable detection for yourself."
+    - "&f/ghosthit off &7- Disable detection for yourself."
+    - "&f/ghosthit toggle &7- Toggle detection for yourself."
+    - "&f/ghosthit spawn &7- Spawn the testing bot. &8(admin)"
+    - "&f/ghosthit remove &7- Remove the testing bot. &8(admin)"
+    - "&f/ghosthit count &7- Show your Ghost Hit count."
+    - "&f/ghosthit reset <player> &7- Reset a player's count. &8(admin)"
+    - "&f/ghosthit reload &7- Reload the configuration. &8(admin)"
+    - "&f/ghosthit status &7- Show plugin status. &8(admin)"
+    - "&8&m----------------------------------------"
