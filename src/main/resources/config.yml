@@ -42,7 +42,7 @@ sound:
 bot:
   name: "&cGhostHit Bot"
 
-  # If true, /ghosthit spawn places the bot at the command sender's location.
+  # If true, /addbot spawn places the bot at the command sender's location.
   # If false, the location below is used.
   spawn-at-player: true
 
@@ -66,8 +66,8 @@ messages:
   prefix: "&8[&bGhostHit&8] &r"
   no-permission: "&cYou do not have permission to use this command."
   player-only: "&cThis command can only be used by a player."
-  unknown-subcommand: "&cUnknown subcommand. Use /ghosthit help."
-  usage-reset: "&cUsage: /ghosthit reset <player>"
+  unknown-subcommand: "&cUnknown subcommand. Use /addbot help."
+  usage-reset: "&cUsage: /addbot reset <player>"
   player-not-found: "&cPlayer &f%player% &cis not online."
   detection-enabled: "&aGhost Hit detection enabled."
   detection-disabled: "&cGhost Hit detection disabled."
@@ -87,13 +87,13 @@ messages:
   help:
     - "&8&m----------------------------------------"
     - "&bGhostHitDetector &7- Help"
-    - "&f/ghosthit on &7- Enable detection for yourself."
-    - "&f/ghosthit off &7- Disable detection for yourself."
-    - "&f/ghosthit toggle &7- Toggle detection for yourself."
-    - "&f/ghosthit spawn &7- Spawn the testing bot. &8(admin)"
-    - "&f/ghosthit remove &7- Remove the testing bot. &8(admin)"
-    - "&f/ghosthit count &7- Show your Ghost Hit count."
-    - "&f/ghosthit reset <player> &7- Reset a player's count. &8(admin)"
-    - "&f/ghosthit reload &7- Reload the configuration. &8(admin)"
-    - "&f/ghosthit status &7- Show plugin status. &8(admin)"
+    - "&f/addbot on &7- Enable detection for yourself."
+    - "&f/addbot off &7- Disable detection for yourself."
+    - "&f/addbot toggle &7- Toggle detection for yourself."
+    - "&f/addbot spawn &7- Spawn the testing bot. &8(admin)"
+    - "&f/addbot remove &7- Remove the testing bot. &8(admin)"
+    - "&f/addbot count &7- Show your Ghost Hit count."
+    - "&f/addbot reset <player> &7- Reset a player's count. &8(admin)"
+    - "&f/addbot reload &7- Reload the configuration. &8(admin)"
+    - "&f/addbot status &7- Show plugin status. &8(admin)"
     - "&8&m----------------------------------------"
